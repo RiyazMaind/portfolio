@@ -1,9 +1,13 @@
+import FluidField from "./components/FluidField";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
+import Education from "./components/Education";
 import Contacts from "./components/Contacts";
+import Footer from "./components/Footer";
+import { ViewTransition } from "react";
 
 export default function Home() {
   const schemaData = {
@@ -14,32 +18,39 @@ export default function Home() {
       "name": "Riyaz Maind",
       "givenName": "Riyaz",
       "familyName": "Maind",
-      "url": "https://riyaz.dev",
-      "image": "https://riyaz.dev/avatar.jpg",
-      "jobTitle": "Data Science Engineer & ML Specialist",
+      "url": "https://riyazmaind-portfolio.vercel.app",
+      "image": "https://riyazmaind-portfolio.vercel.app/avatar.jpg",
+      "jobTitle": "Software Engineer",
       "email": "riyazmaind@gmail.com",
       "sameAs": [
         "https://www.linkedin.com/in/riyaz-maind-66a108250/",
         "https://github.com/riyazmaind",
         "https://x.com/riyazmaind"
       ],
-      "knowsAbout": ["Machine Learning", "Data Science", "Python", "Data Analytics", "Deep Learning", "TensorFlow", "PyTorch", "Data Visualization", "Predictive Analytics"],
-      "description": "Riyaz Maind - Data science enthusiast and ML engineer focused on building scalable solutions and transforming data into actionable insights."
+      "knowsAbout": ["Computer Vision", "Machine Learning", "Deep Learning", "Data Science", "Backend Development", "Python", "SQL", "PyTorch", "TensorFlow", "OpenCV", "Node.js", "Flask"],
+      "description": "Riyaz Maind is a software developer working in computer vision, backend engineering and data science."
     }
   };
 
   return (
-    <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-      />
-      <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Contacts />
-    </div>
+    <ViewTransition default="none" enter="fade-in" exit="fade-out">
+      <div id="top">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        />
+        <FluidField />
+        <Navbar />
+        <Hero />
+        <main>
+          <About />
+          <Experience />
+          <Projects />
+          <Education />
+          <Contacts />
+        </main>
+        <Footer />
+      </div>
+    </ViewTransition>
   );
 }

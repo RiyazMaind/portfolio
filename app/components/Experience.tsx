@@ -1,85 +1,76 @@
+import EtlDemo from "./EtlDemo";
+
+const roles = [
+  {
+    title: "Team lead, data science",
+    company: "Honeybee Digital",
+    place: "Ahmedabad, remote",
+    period: "Dec 2025 to Jan 2026",
+    points: ["Led a team of data science interns on end-to-end AI projects."],
+  },
+  {
+    title: "Data science intern",
+    company: "Honeybee Digital",
+    place: "Ahmedabad, remote",
+    period: "Nov 2025 to Jan 2026",
+    points: [
+      "Improved ETL workflows, achieving a 500%+ performance boost.",
+      "Built chatbot workflows and backend services using Flask.",
+    ],
+    demo: true,
+  },
+  {
+    title: "Data analyst intern",
+    company: "Carbon Crunch",
+    place: "Noida, remote",
+    period: "Mar to May 2025",
+    points: [
+      "Built ESG, BRSR and GHG dashboards using Power BI and Tableau.",
+      "Assisted with sustainability data collection, validation and reporting.",
+    ],
+  },
+];
+
 export default function Experience() {
-  const experiences = [
-    {
-      title: "Team Lead - Data Science",
-      company: "Honeyee Digital",
-      location: "Ahmedabad, India",
-      type: "Remote",
-      period: "Dec 2025 — Jan 2026",
-      highlights: [
-        "Leading a team of data science interns to design, build, and deploy end-to-end data-driven solutions.",
-        "Owning project planning, task allocation, code reviews, and delivery timelines.",
-      ],
-    },
-    {
-      title: "Data Science Intern",
-      company: "Honeyee Digital",
-      location: "Ahmedabad, India",
-      type: "Remote",
-      period: "Nov 2025 — Jan 2026",
-      highlights: [
-        "Improved ETL and data automation workflows, achieving a 500%+ performance boost.",
-        "Designed and implemented whole workflow of ChatBot.",
-        "Designed and implemented backend functionality using Flask.",
-      ],
-    },
-    {
-      title: "Data Analyst Intern",
-      company: "Carbon Crunch",
-      location: "Noida, India",
-      type: "Remote",
-      period: "March 2025 — May 2025",
-      highlights: [
-        "At Carbon Crunch my job was to analyze sustainability and ESG data to uncover actionable insights for strategic decision-making, there developed interactive dashboards for BRSR, GRI emissions, and ESG compliance using Power BI and Tableau.",
-        "Also Assisted in data collection, validation, and verification for sustainability reporting.",
-      ],
-    },
-  ];
-
   return (
-    <section id="experience" className="w-full bg-gray-950 text-slate-100 px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-12 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-blue-400 mb-3">Experience</p>
-          <h2 className="text-4xl md:text-5xl font-bold">Professional Journey</h2>
-          <p className="mt-4 text-gray-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
-            My roles and responsibilities across data science, analytics, and team leadership.
-          </p>
+    <section id="experience" className="section">
+      <h2 className="heading">Experience</h2>
+
+      <article className="glass panel mt-10 grid gap-6 md:grid-cols-[1fr_1.2fr] md:gap-12">
+        <div>
+          <h3 className="text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-bold leading-tight tracking-[-0.02em]">
+            Software engineer
+          </h3>
+          <p className="mt-2 text-lead">Kodeshala</p>
+          <p className="mt-2 text-muted">Latur, remote. April 2026 to now.</p>
         </div>
+        <ul className="space-y-4 text-[1.125em] md:pt-2">
+          <li>Developing computer vision applications using Python, OpenCV and deep learning.</li>
+          <li>Building full-stack applications and backend APIs with scalable deployment.</li>
+        </ul>
+      </article>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="rounded-[24px] border border-slate-800 bg-slate-900/90 p-8 transition-all duration-300 hover:border-blue-400/40 hover:bg-slate-900"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between md:gap-4 mb-6">
-                <div>
-                  <h3 className="text-2xl font-semibold text-white mb-2">{exp.title}</h3>
-                  <p className="text-lg text-blue-400 font-medium">{exp.company}</p>
-                  <p className="text-sm text-gray-400">
-                    {exp.location} • {exp.type}
-                  </p>
-                </div>
-                <p className="text-sm uppercase tracking-[0.2em] text-gray-500 font-semibold md:text-right mt-2 md:mt-0">
-                  {exp.period}
-                </p>
-              </div>
-
-              <ul className="space-y-3">
-                {exp.highlights.map((highlight, idx) => (
-                  <li key={idx} className="flex gap-3 text-gray-300 leading-relaxed">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 text-sm">
-                      •
-                    </span>
-                    <span>{highlight}</span>
-                  </li>
+      <ol className="mt-16 space-y-14">
+        {roles.map((role) => (
+          <li key={role.title} className="grid gap-4 md:grid-cols-[1fr_1.2fr] md:gap-12 md:px-[clamp(1.5rem,4vw,3rem)]">
+            <div>
+              <h3 className="text-lead font-bold leading-tight">{role.title}</h3>
+              <p className="mt-1 font-medium">{role.company}</p>
+              <p className="text-small text-muted">
+                {role.place}. {role.period}.
+              </p>
+            </div>
+            <div>
+              <ul className="space-y-2">
+                {role.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
+              {role.demo ? <EtlDemo /> : null}
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

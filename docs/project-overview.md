@@ -2,7 +2,7 @@
 
 ## What this is
 
-**Riyaz Maind — Data Science & Analytics Portfolio** (`https://riyaz.dev`)
+**Riyaz Maind — Data Science & Analytics Portfolio** (`https://riyazmaind-portfolio.vercel.app`)
 
 A single-page portfolio website that presents Riyaz's profile, work experience, and data science / ML projects, and lets visitors get in touch through a contact form. It is a static marketing site with one dynamic feature: the contact form, which sends email via the Resend API.
 
@@ -19,7 +19,7 @@ A single-page portfolio website that presents Riyaz's profile, work experience, 
 | Styling | Tailwind CSS 4 (CSS-first config) |
 | Fonts | Geist Sans + Geist Mono (`next/font/google`) |
 | Email | Resend HTTP API (server-side only) |
-| Hosting | Vercel (production domain `riyaz.dev`) |
+| Hosting | Vercel (production domain `riyazmaind-portfolio.vercel.app`) |
 
 ## Page sections
 

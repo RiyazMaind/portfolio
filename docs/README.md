@@ -1,6 +1,6 @@
 # Documentation
 
-Documentation for the Riyaz Maind portfolio site (`https://riyaz.dev`).
+Documentation for the Riyaz Maind portfolio site (`https://riyazmaind-portfolio.vercel.app`).
 
 | Document | Contents |
 | --- | --- |

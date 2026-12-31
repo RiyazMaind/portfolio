@@ -40,7 +40,7 @@ vercel            # preview deployment
 vercel --prod     # production deployment
 ```
 
-The production domain is `https://riyaz.dev`; configure it under *Settings → Domains* and point DNS at Vercel.
+The production domain is `https://riyazmaind-portfolio.vercel.app`; configure it under *Settings → Domains* and point DNS at Vercel.
 
 ## Post-deploy verification
 
@@ -48,7 +48,7 @@ The production domain is `https://riyaz.dev`; configure it under *Settings → D
 2. All sections render and the navbar anchors (`#about`, `#experience`, `#projects`, `#contact`) scroll correctly.
 3. Mobile layout works (the Navbar collapses to a menu).
 4. Submit a test message through the contact form and confirm the email arrives.
-5. Check `https://riyaz.dev/robots.txt` and `/sitemap.xml` resolve.
+5. Check `https://riyazmaind-portfolio.vercel.app/robots.txt` and `/sitemap.xml` resolve.
 6. Validate social previews (see `seo.md` — the OG/Twitter images are currently missing from `public/`).
 
 ## Updating content

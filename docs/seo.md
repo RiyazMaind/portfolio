@@ -8,10 +8,10 @@ The exported `metadata` object provides:
 
 - **Title and description** — "Riyaz Maind | Data Science & Analytics Portfolio".
 - **Keywords, author, creator.**
-- **Open Graph** — `type: website`, URL `https://riyaz.dev`, image `https://riyaz.dev/og-image.jpg` (1200×630).
-- **Twitter card** — `summary_large_image`, `@riyazmaind`, image `https://riyaz.dev/twitter-image.jpg`.
+- **Open Graph** — `type: website`, URL `https://riyazmaind-portfolio.vercel.app`, image `https://riyazmaind-portfolio.vercel.app/og-image.jpg` (1200×630).
+- **Twitter card** — `summary_large_image`, `@riyazmaind`, image `https://riyazmaind-portfolio.vercel.app/twitter-image.jpg`.
 - **Robots** — `index: true, follow: true`.
-- **Canonical** — `https://riyaz.dev`.
+- **Canonical** — `https://riyazmaind-portfolio.vercel.app`.
 - **Theme color** — `#000000`.
 
 ## Structured data — `app/page.tsx`
@@ -26,7 +26,7 @@ Keep this object in sync with the visible content when the profile changes.
 
 ## Crawler files — `public/`
 
-- **`robots.txt`** — allows all user agents, disallows `/api/`, points to `https://riyaz.dev/sitemap.xml`, sets crawl delays.
+- **`robots.txt`** — allows all user agents, disallows `/api/`, points to `https://riyazmaind-portfolio.vercel.app/sitemap.xml`, sets crawl delays.
 - **`sitemap.xml`** — lists the root URL plus the `#about`, `#experience`, `#projects`, `#contact` anchors with `lastmod`, `changefreq`, and `priority`.
 
 Both are static files; Next.js does not regenerate them. After content changes, update the `lastmod` dates in `sitemap.xml` by hand.

@@ -3,7 +3,7 @@ Allow: /
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://riyaz.dev/sitemap.xml
+Sitemap: https://riyazmaind-portfolio.vercel.app/sitemap.xml
 
 # Crawl delay for search engines
 Crawl-delay: 1
