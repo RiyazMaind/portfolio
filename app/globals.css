@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
+/* Liquid glass over a deep cobalt field. The one warm colour is the
+   leather red of the cricket ball the hero lens is tracking. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground: #030d26;
+  --cobalt: #0a3fd6;
+  --sky: #9fd0ff;
+  --ink: #f5f9ff;
+  --muted: #d3e0f6;
+  --ball: #e23b2e;
+  --error: #ffb4a8;
+
+  --step-small: 0.9375rem;
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --step-head: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --step-display: clamp(4rem, 1.6rem + 10vw, 9rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-sky: var(--sky);
+  --color-ball: var(--ball);
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
+  --text-small: var(--step-small);
+  --text-body: var(--step-body);
+  --text-lead: var(--step-lead);
+  --text-head: var(--step-head);
+  --text-display: var(--step-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--ground);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    color: var(--ink);
+    font-family: var(--font-text), system-ui, sans-serif;
+    font-size: var(--step-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--sky);
+    color: var(--ground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* ---- The material ------------------------------------------------ */
+
+  /* Tint keeps text readable over the brightest part of the field. The
+     inset shadows are the thickness of the glass: light enters at the
+     top left and leaves at the bottom right. */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+      145deg,
+      rgb(130 180 255 / 0.16),
+      rgb(6 24 74 / 0.38) 42%,
+      rgb(6 24 74 / 0.46)
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.35),
+      inset 10px 12px 28px -14px rgb(255 255 255 / 0.4),
+      inset -12px -14px 32px -16px rgb(120 185 255 / 0.5),
+      0 24px 60px -28px rgb(0 5 25 / 0.85);
+  }
+
+  /* The bright rim: a gradient border that catches light at two corners. */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 300deg,
+      rgb(255 255 255 / 0.95),
+      rgb(255 255 255 / 0.12) 22%,
+      rgb(255 255 255 / 0.08) 38%,
+      rgb(170 215 255 / 0.85) 52%,
+      rgb(255 255 255 / 0.1) 68%,
+      rgb(255 255 255 / 0.18) 86%,
+      rgb(255 255 255 / 0.95)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  /* Clear glass: for the lens and nav, where the bend should show. */
+  .glass-clear {
+    background: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.14),
+      rgb(6 24 74 / 0.24)
+    );
+    -webkit-backdrop-filter: blur(4px) saturate(1.5);
+    backdrop-filter: blur(4px) saturate(1.5);
+  }
+
+  .panel {
+    border-radius: clamp(1.75rem, 4vw, 2.75rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .section {
+    margin-inline: auto;
+    max-width: 1240px;
+    padding: clamp(4rem, 9vw, 7.5rem) clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .heading {
+    font-size: var(--step-head);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .project-title {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.625rem 1.625rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 180ms var(--ease-out), background-color 180ms;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-solid {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .btn-solid:hover {
+    background: var(--sky);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .field {
+    margin-top: 0.5rem;
+    width: 100%;
+    border: 1.5px solid rgb(159 208 255 / 0.6);
+    border-radius: 1.125rem;
+    background: rgb(3 13 38 / 0.5);
+    padding: 0.75rem 1.125rem;
+    color: var(--ink);
+  }
+
+  .field::placeholder {
+    color: var(--muted);
+  }
+
+  /* ---- The scrubber under the hero --------------------------------- */
+  .scrub {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+    cursor: grab;
+  }
+
+  .scrub::-webkit-slider-runnable-track {
+    height: 0.625rem;
+    border-radius: 999px;
+    background: rgb(159 208 255 / 0.35);
+    box-shadow: inset 0 1px 3px rgb(0 5 25 / 0.6);
+  }
+
+  .scrub::-moz-range-track {
+    height: 0.625rem;
+    border-radius: 999px;
+    background: rgb(159 208 255 / 0.35);
+  }
+
+  .scrub::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 2.75rem;
+    height: 1.75rem;
+    margin-top: -0.5625rem;
+    border-radius: 999px;
+    background: var(--ink);
+    box-shadow: 0 6px 16px rgb(0 5 25 / 0.5);
+  }
+
+  .scrub::-moz-range-thumb {
+    width: 2.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  /* ---- The fluid field behind everything --------------------------- */
+  .fluid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--ground);
+  }
+
+  .fluid svg {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+  }
+
+  .fluid-a {
+    animation: drift-a 38s ease-in-out infinite alternate;
+  }
+
+  .fluid-b {
+    animation: drift-b 46s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(5%, -4%) rotate(5deg);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-6%, 5%) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* People who ask for less transparency get solid panels. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #0a2258;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
 }

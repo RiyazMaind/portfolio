@@ -1,42 +1,69 @@
 "use client";
+
 import { useState } from "react";
+import LiquidGlass from "./LiquidGlass";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+
+const linkClass =
+  "flex min-h-11 items-center rounded-full px-4 font-medium no-underline transition-colors duration-200 hover:bg-white/20";
 
 export default function Navbar() {
-    const[menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-    return(
-        <nav className="fixed top-0 left-0 w-full bg-gray-900 text-white shadow-md z-50">
-            <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
-                {/* Logo */}
-                <a href="#" className="text-xl font-bold hover:text-blue-400 transition">
-                  <span className="hidden sm:inline">Riyaz Maind</span>
-                  <span className="inline sm:hidden">RM</span>
-                </a>
+  return (
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 top-4 z-50 mx-auto w-[calc(100%-2rem)] max-w-[760px] text-small"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
+      <LiquidGlass radius={32} bend={50} rim={12} blur={7} className="flex items-center justify-between p-2">
+        <a href="#top" className={`${linkClass} font-bold`}>
+          Riyaz Maind
+        </a>
+        <div className="hidden md:flex">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className={linkClass}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <button
+          type="button"
+          className={`${linkClass} md:hidden`}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </LiquidGlass>
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex space-x-6">
-                    <a href="#about" className="hover:text-blue-400"> About</a>
-                    <a href="#experience" className="hover:text-blue-400">Experience</a>
-                    <a href="#projects" className="hover:text-blue-400">Projects</a>
-                    <a href="#contact" className="hover:text-blue-400">Contact</a>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                className="md:hidden"
-                onClick={()=> setMenuOpen(!menuOpen)}
-                >☰</button>
-            </div>
-
-            {/* Mobile Menu */}
-            {menuOpen && (
-                <div className="md:hidden flex flex-col items-center bg-gray-800 pb-4 space-y-3">
-                    <a href="#about" onClick={()=> setMenuOpen(false)} className="hover:text-blue-400"> About</a>
-                    <a href="#experience" onClick={()=> setMenuOpen(false)} className="hover:text-blue-400">Experience</a>
-                    <a href="#projects" onClick={()=> setMenuOpen(false)} className="hover:text-blue-400">Projects</a>
-                    <a href="#contact" onClick={()=> setMenuOpen(false)} className="hover:text-blue-400">Contact</a>
-                </div>
-            )}
-        </nav>
-    )
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="glass mt-2 rounded-[2rem] p-3 md:hidden"
+        style={{ backgroundColor: "rgb(3 13 38 / 0.6)" }}
+      >
+        {links.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className={`${linkClass} text-body`}
+            onClick={() => setOpen(false)}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
 }

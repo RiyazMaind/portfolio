@@ -1,56 +1,52 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const heading = Red_Hat_Display({ subsets: ["latin"], variable: "--font-heading" });
+const text = Red_Hat_Text({ subsets: ["latin"], variable: "--font-text" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  themeColor: "#030d26",
+};
 
 export const metadata: Metadata = {
-  title: "Riyaz Maind | Data Science & Analytics Portfolio",
-  description: "Riyaz Maind - Data science enthusiast and ML engineer. Explore data science projects, machine learning models, predictive analytics, and data visualization solutions. Building scalable ML solutions with Python, TensorFlow, and modern data tools.",
-  keywords: ["Riyaz Maind", "Data Science", "Machine Learning", "Analytics", "Python", "Data Visualization", "ML Engineer", "Predictive Analytics", "Riyaz"],
+  title: "Riyaz Maind | Software Developer, Computer Vision and Data Science",
+  description: "Riyaz Maind is a software developer in Latur, India, building computer vision applications, backend APIs and machine learning models with Python, PyTorch, OpenCV and Node.js.",
+  keywords: ["Riyaz Maind", "Software Developer", "Computer Vision", "Machine Learning", "Backend Development", "Data Science", "Python", "PyTorch", "OpenCV", "Node.js"],
   authors: [{ name: "Riyaz Maind" }],
   creator: "Riyaz Maind",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://riyaz.dev",
-    title: "Riyaz Maind | Data Science & Analytics Portfolio",
-    description: "Data science and ML portfolio by Riyaz Maind - Projects in machine learning, analytics dashboards, and intelligent models.",
+    url: "https://riyazmaind-portfolio.vercel.app",
+    title: "Riyaz Maind | Software Developer, Computer Vision and Data Science",
+    description: "Riyaz Maind is a software developer in Latur, India, building computer vision applications, backend APIs and machine learning models with Python, PyTorch, OpenCV and Node.js.",
     siteName: "Riyaz Maind Portfolio",
     images: [
       {
-        url: "https://riyaz.dev/og-image.jpg",
+        url: "https://riyazmaind-portfolio.vercel.app/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Riyaz Maind - Data Science Portfolio",
+        alt: "Riyaz Maind, software developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@riyazmaind",
-    title: "Riyaz Maind | Data Science & Analytics Portfolio",
-    description: "Riyaz Maind - Data science enthusiast building ML models and analytics dashboards.",
-    images: ["https://riyaz.dev/twitter-image.jpg"],
+    title: "Riyaz Maind | Software Developer, Computer Vision and Data Science",
+    description: "Riyaz Maind is a software developer in Latur, India, building computer vision applications, backend APIs and machine learning models with Python, PyTorch, OpenCV and Node.js.",
+    images: ["https://riyazmaind-portfolio.vercel.app/twitter-image.jpg"],
   },
   robots: {
     index: true,
     follow: true,
   },
   alternates: {
-    canonical: "https://riyaz.dev",
+    canonical: "https://riyazmaind-portfolio.vercel.app",
   },
   other: {
-    "theme-color": "#000000",
-    "msapplication-TileColor": "#000000",
+    "msapplication-TileColor": "#030d26",
   },
 };
 
@@ -60,16 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${heading.variable} ${text.variable}`}>
       <head>
-        <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
